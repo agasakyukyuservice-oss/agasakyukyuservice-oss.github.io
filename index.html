@@ -11,36 +11,43 @@
 
     body {
       min-height: 100vh;
-      background: radial-gradient(ellipse at 30% 20%, #0d1a3a 0%, #070710 50%, #10061e 100%);
+      background: linear-gradient(180deg, #faf8f3, #f0ece3) fixed;
       font-family: 'Noto Sans JP', sans-serif;
-      padding: 36px 16px 60px;
+      padding: 44px 32px 60px;
       position: relative;
       overflow-x: hidden;
     }
 
     @media (max-width: 390px) {
-      body { padding: 24px 12px 48px; }
+      body { padding: 36px 26px 48px; }
     }
 
-    /* AI背景キャンバス */
-    #neural-bg {
+    /* 金の細い枠線（コンテンツは枠の内側に収める） */
+    body::before {
+      content: "";
       position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      z-index: 0;
+      inset: 14px;
+      border: 1px solid rgba(168,134,47,0.35);
+      border-radius: 4px;
       pointer-events: none;
     }
 
-    /* コンテンツはキャンバスの上に */
-    .content {
-      position: relative;
-      z-index: 1;
+    @media (max-width: 390px) {
+      body::before { inset: 10px; }
+    }
+
+    @media (max-width: 360px) {
+      body { padding: 32px 20px 44px; }
+      body::before { inset: 8px; }
+      .header-photo { width: 80px; height: 80px; }
+      .header-profile { gap: 14px; }
+      .link-btn { padding: 14px 16px; font-size: 14px; }
     }
 
     /* 金線装飾 */
     .deco-line {
       width: 1px; height: 40px;
-      background: linear-gradient(to bottom, transparent, #c9a84c);
+      background: linear-gradient(to bottom, transparent, #a8862f);
       margin: 0 auto 24px;
     }
 
@@ -68,7 +75,7 @@
       font-family: 'Cormorant Garamond', serif;
       font-size: 11px;
       letter-spacing: 0.4em;
-      color: #c9a84c;
+      color: #a8862f;
       margin-bottom: 6px;
       text-transform: uppercase;
     }
@@ -76,7 +83,7 @@
     .name-ja {
       font-size: clamp(22px, 6vw, 26px);
       font-weight: 700;
-      color: #ffffff;
+      color: #1a1a1a;
       margin-bottom: 4px;
       letter-spacing: 0.1em;
     }
@@ -84,13 +91,13 @@
     .title {
       font-size: 11px;
       letter-spacing: 0.2em;
-      color: #888;
+      color: #777;
       text-transform: uppercase;
     }
 
     .deco-line-bottom {
       width: 1px; height: 40px;
-      background: linear-gradient(to bottom, #c9a84c, transparent);
+      background: linear-gradient(to bottom, #a8862f, transparent);
       margin: 24px auto 0;
     }
 
@@ -111,14 +118,14 @@
     .section-title {
       font-size: 10px;
       letter-spacing: 0.3em;
-      color: #c9a84c;
+      color: #a8862f;
       text-transform: uppercase;
       white-space: nowrap;
     }
 
     .section-line {
       flex: 1; height: 1px;
-      background: linear-gradient(to right, rgba(201,168,76,0.5), transparent);
+      background: linear-gradient(to right, rgba(168,134,47,0.45), transparent);
     }
 
     .links { display: flex; flex-direction: column; gap: 6px; }
@@ -135,15 +142,16 @@
       color: #fff;
       transition: opacity 0.2s, transform 0.2s;
       -webkit-tap-highlight-color: transparent;
-      /* ガラス感 */
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      border: 1px solid rgba(255,255,255,0.1);
+      border: 1px solid rgba(0,0,0,0.06);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
     }
 
     .link-btn:hover { opacity: 0.85; transform: translateX(4px); }
     .link-btn .arrow { font-size: 13px; opacity: 0.6; }
+    /* 改行は空白の位置だけで行い、サービス名の途中で切らない */
+    .link-btn span:first-child { word-break: keep-all; overflow-wrap: anywhere; }
 
+    /* ボタン色：半透明のグラデーションでメタリックな質感 */
     .btn-agasa    { background: linear-gradient(135deg, rgba(26,40,68,0.85), rgba(45,95,160,0.85)); }
     .btn-emagen   { background: linear-gradient(135deg, rgba(139,0,0,0.85), rgba(232,25,78,0.85)); }
     .btn-welhire  { background: linear-gradient(135deg, rgba(13,74,64,0.85), rgba(29,184,122,0.85)); }
@@ -151,6 +159,10 @@
     .btn-rental   { background: linear-gradient(135deg, rgba(45,10,80,0.85), rgba(123,31,162,0.85)); }
     .btn-minkaan  { background: linear-gradient(135deg, rgba(74,10,80,0.85), rgba(194,24,91,0.85)); }
     .btn-turtle   { background: linear-gradient(135deg, rgba(0,50,70,0.85), rgba(0,168,190,0.85)); }
+    .btn-mincab   { background: linear-gradient(135deg, rgba(80,40,0,0.85), rgba(230,126,34,0.85)); }
+    .btn-rakutax  { background: linear-gradient(135deg, rgba(20,60,20,0.85), rgba(76,175,80,0.85)); }
+    .btn-atoichi  { background: linear-gradient(135deg, rgba(60,40,10,0.85), rgba(176,124,52,0.85)); }
+    .btn-minkaan-connect { background: linear-gradient(135deg, rgba(60,10,70,0.85), rgba(156,39,176,0.85)); }
     .btn-nurse    { background: linear-gradient(135deg, rgba(10,30,60,0.85), rgba(21,101,192,0.85)); }
     .btn-youtube  { background: linear-gradient(135deg, rgba(127,0,0,0.85), rgba(211,47,47,0.85)); }
     .btn-instagram { background: linear-gradient(135deg, rgba(240,148,51,0.85), rgba(220,39,67,0.85), rgba(188,24,136,0.85)); }
@@ -162,17 +174,14 @@
       font-family: 'Cormorant Garamond', serif;
       font-size: 13px;
       letter-spacing: 0.4em;
-      color: rgba(201,168,76,0.3);
+      color: rgba(168,134,47,0.55);
       text-transform: uppercase;
     }
   </style>
 </head>
 <body>
 
-  <!-- AI背景 -->
-  <canvas id="neural-bg"></canvas>
-
-  <div class="content">
+  <div>
 
     <div class="deco-line"></div>
 
@@ -213,6 +222,15 @@
         <a class="link-btn btn-turtle" href="https://turtle-logi.com/" target="_blank">
           <span>軽貨物の配送アプリ Turtle</span><span class="arrow">→</span>
         </a>
+        <a class="link-btn btn-mincab" href="https://min-cab.com/" target="_blank">
+          <span>付き添い送迎アプリ ミンキャブ</span><span class="arrow">→</span>
+        </a>
+        <a class="link-btn btn-rakutax" href="https://rakutax.com/" target="_blank">
+          <span>暗号資産の損益計算 楽Tax</span><span class="arrow">→</span>
+        </a>
+        <a class="link-btn btn-atoichi" href="https://ato-ichi.com/" target="_blank">
+          <span>草野球助っ人マッチング あとイチ</span><span class="arrow">→</span>
+        </a>
       </div>
     </div>
 
@@ -227,6 +245,9 @@
         </a>
         <a class="link-btn btn-nurse" href="https://www.emagen-kaigyou-siryou.com/" target="_blank">
           <span>ナース外交員</span><span class="arrow">→</span>
+        </a>
+        <a class="link-btn btn-minkaan-connect" href="https://connect.minkaan.com/" target="_blank">
+          <span>看護師マッチング ミンカーンConnect</span><span class="arrow">→</span>
         </a>
       </div>
     </div>
@@ -269,123 +290,8 @@
 
     <div class="footer">AGASA GROUP</div>
 
-  </div><!-- /content -->
+  </div>
 
-  <script>
-    const canvas = document.getElementById('neural-bg');
-    const ctx = canvas.getContext('2d');
-
-    let W, H, nodes, animId;
-
-    const NODE_COUNT = 60;
-    const CONNECTION_DIST = 160;
-    const COLORS = {
-      node:   ['#4da8ff', '#a78bfa', '#c9a84c', '#67e8f9'],
-      line:   'rgba(77,168,255,',
-      glow:   '#4da8ff',
-    };
-
-    function resize() {
-      W = canvas.width  = window.innerWidth;
-      H = canvas.height = window.innerHeight;
-    }
-
-    function createNodes() {
-      nodes = Array.from({ length: NODE_COUNT }, () => ({
-        x:   Math.random() * W,
-        y:   Math.random() * H,
-        vx:  (Math.random() - 0.5) * 0.4,
-        vy:  (Math.random() - 0.5) * 0.4,
-        r:   Math.random() * 2.5 + 1,
-        color: COLORS.node[Math.floor(Math.random() * COLORS.node.length)],
-        pulse: Math.random() * Math.PI * 2,
-        pulseSpeed: Math.random() * 0.02 + 0.01,
-      }));
-    }
-
-    function draw() {
-      ctx.clearRect(0, 0, W, H);
-
-      /* 背景グラデーション */
-      const bg = ctx.createRadialGradient(W * 0.3, H * 0.2, 0, W * 0.5, H * 0.5, Math.max(W, H));
-      bg.addColorStop(0,   '#0d1a3a');
-      bg.addColorStop(0.5, '#070710');
-      bg.addColorStop(1,   '#10061e');
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, W, H);
-
-      /* ノードを動かす */
-      nodes.forEach(n => {
-        n.x += n.vx;
-        n.y += n.vy;
-        if (n.x < 0 || n.x > W) n.vx *= -1;
-        if (n.y < 0 || n.y > H) n.vy *= -1;
-        n.pulse += n.pulseSpeed;
-      });
-
-      /* 接続線を描画 */
-      for (let i = 0; i < nodes.length; i++) {
-        for (let j = i + 1; j < nodes.length; j++) {
-          const a = nodes[i], b = nodes[j];
-          const dx = a.x - b.x, dy = a.y - b.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < CONNECTION_DIST) {
-            const alpha = (1 - dist / CONNECTION_DIST) * 0.35;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = COLORS.line + alpha + ')';
-            ctx.lineWidth = 0.8;
-            ctx.stroke();
-          }
-        }
-      }
-
-      /* ノードを描画 */
-      nodes.forEach(n => {
-        const pulse = Math.sin(n.pulse) * 0.5 + 1;
-
-        /* 外側の光彩 */
-        const grd = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.r * 8 * pulse);
-        grd.addColorStop(0, n.color + 'cc');
-        grd.addColorStop(1, n.color + '00');
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r * 8 * pulse, 0, Math.PI * 2);
-        ctx.fillStyle = grd;
-        ctx.fill();
-
-        /* コア */
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r * pulse, 0, Math.PI * 2);
-        ctx.fillStyle = n.color;
-        ctx.shadowColor = n.color;
-        ctx.shadowBlur = 10;
-        ctx.fill();
-        ctx.shadowBlur = 0;
-      });
-
-      /* 中央の大きな光彩 */
-      const center = ctx.createRadialGradient(W/2, H*0.25, 0, W/2, H*0.25, W * 0.5);
-      center.addColorStop(0,   'rgba(77,168,255,0.06)');
-      center.addColorStop(0.5, 'rgba(167,139,250,0.03)');
-      center.addColorStop(1,   'transparent');
-      ctx.fillStyle = center;
-      ctx.fillRect(0, 0, W, H);
-
-      animId = requestAnimationFrame(draw);
-    }
-
-    window.addEventListener('resize', () => {
-      cancelAnimationFrame(animId);
-      resize();
-      createNodes();
-      draw();
-    });
-
-    resize();
-    createNodes();
-    draw();
-  </script>
 
 </body>
 </html>
